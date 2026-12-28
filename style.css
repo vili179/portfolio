@@ -87,6 +87,7 @@ svg .soft { fill: var(--soft); font-size: 15px; }
 .box text { text-anchor: middle; }
 .wire { fill: none; stroke: var(--soft); stroke-width: 1.5; }
 .wire path { marker-end: url(#tip); }
+.wire .maybe { stroke-dasharray: 5 4; }
 marker path { fill: var(--soft); }
 
 .bars { width: 100%; border-collapse: collapse; font-size: 16px; line-height: 1.35; }

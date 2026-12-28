@@ -20,21 +20,21 @@
   <h1>StyleSound</h1>
   <p class="lead">Finds the main color of an outfit in 89.7% of 957 unseen photos, then suggests five songs.</p>
   <dl class="facts">
-    <dt>When</dt><dd>Rewritten December 2026</dd>
-    <dt>Role</dt><dd>Project manager of the four-person prototype, then a solo rewrite with AI assistance</dd>
+    <dt>When</dt><dd>Hackathon in Fall 2025, datathon in Spring 2026, rewritten December 2026</dd>
+    <dt>Role</dt><dd>Team lead at the hackathon, project manager at the datathon, then a solo rewrite with AI assistance</dd>
     <dt>Built with</dt><dd>Python, FastAPI, PostgreSQL, PyTorch, ONNX Runtime, Docker</dd>
-    <dt>Demo</dt><dd><a href="https://stylesound.onrender.com">stylesound.onrender.com</a></dd>
+    <dt>Demo</dt><dd><a href="https://stylesound.onrender.com">stylesound.onrender.com</a>, which can take a minute to wake up</dd>
     <dt>Code</dt><dd><a href="https://github.com/vili179/StyleSound">StyleSound on GitHub</a></dd>
   </dl>
 
   <h2>Problem</h2>
-  <p>StyleSound is for people who can never decide which song to put on a story. You upload a photo of your outfit and get five songs. The first prototype took the most common color of the whole photo, background included. That is the right color of the outfit in only 27.3% of photos.</p>
+  <p>StyleSound is for people who can never decide which song to put on a story. You upload a photo of your outfit and get five songs. The team prototype took the most common color of the whole photo, background included. That is the right color of the outfit in only 26.8% of photos.</p>
 
   <h2>What I did</h2>
-  <p>I rewrote it with AI assistance. A segmentation model that I fine-tuned finds the clothes, and their colors are turned into a mood. PostgreSQL then ranks about 10,500 songs by how close they are to that mood.</p>
-  <p>Profiling showed that the model was not the slow part. Grouping colors took about 78 of 108 ms per photo. Faster color code and four processes raised throughput from 10.7 to 60.2 requests per second on a 4-core CPU. A second model for accessories later brought it down to 36.0.</p>
+  <p>I rewrote it with AI assistance. A segmentation model that I fine-tuned finds the clothes, and their colors are turned into a mood. PostgreSQL then ranks about 10,600 songs by how close they are to that mood.</p>
+  <p>Profiling showed that the model was not the slow part. Grouping colors took about 78 of 108 ms per photo. Faster color code and four processes raised throughput from 10.7 to 57.2 requests per second on a 4-core CPU. A second model for accessories and a light correction later brought it down to 36.7.</p>
   <figure>
-    <img src="stylesound.png" width="1280" height="860" alt="StyleSound showing a blue suit, its colors, and a list of suggested songs with a reason for each.">
+    <img src="stylesound.jpg" width="1400" height="941" alt="StyleSound showing a white blazer over a navy top, its colors, and a list of suggested songs with the mood of each.">
   </figure>
 
   <h2>One decision</h2>
@@ -46,14 +46,15 @@
     <table class="bars two">
       <thead><tr><th scope="col">Method</th><th scope="col">Photos with the right main color</th></tr></thead>
       <tbody>
-        <tr><th scope="row">Whole photo, as in the first prototype</th><td><span class="bar" style="--v:.273;--max:1"></span>27.3%</td></tr>
-        <tr><th scope="row">Pretrained MediaPipe model</th><td><span class="bar" style="--v:.879;--max:1"></span>87.9%</td></tr>
+        <tr><th scope="row">Whole photo, as in the team prototype</th><td><span class="bar" style="--v:.268;--max:1"></span>26.8%</td></tr>
+        <tr><th scope="row">Pretrained MediaPipe model</th><td><span class="bar" style="--v:.877;--max:1"></span>87.7%</td></tr>
         <tr class="key"><th scope="row">Fine-tuned model</th><td><span class="bar" style="--v:.897;--max:1"></span>89.7%</td></tr>
       </tbody>
     </table>
     <p class="note">957 photos kept out of training and tuning, compared with outlines drawn by people. The two models are tied within the margin of error.</p>
   </figure>
   <p>An early comparison fed the pretrained model pixel values on the wrong scale. Nothing crashed and the masks looked plausible, but the mistake made my model look better than it was.</p>
+  <p>Yellow light was another problem, because it turns a white jacket cream. With the same photos tinted yellow, two fixes for light and shadows raised the share with the right main color from 60.4% to 78.0%. The cost is that a few photos with no added light got worse.</p>
 
   <h2>What I would change</h2>
   <p>The test photos are mostly fashion photography. Mirror selfies in dim rooms are harder and are closer to what people upload, so I would label a set of those and test on it next. How well the songs fit an outfit is not measured yet either.</p>

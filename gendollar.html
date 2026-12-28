@@ -21,13 +21,13 @@
   <p class="lead">Showed that an income model with 91% accuracy missed 60% of the women who earn more than $50K.</p>
   <dl class="facts">
     <dt>When</dt><dd>Fall 2024, corrected December 2026</dd>
-    <dt>Role</dt><dd>One of four in 2024, then a solo correction in 2026 with AI assistance</dd>
+    <dt>Role</dt><dd>Built the main part with one teammate in a team of four in 2024, then a solo correction in 2026 with AI assistance</dd>
     <dt>Built with</dt><dd>Python, scikit-learn, PyTorch</dd>
     <dt>Code</dt><dd><a href="https://github.com/vili179/gendollar-analysis">gendollar-analysis on GitHub</a></dd>
   </dl>
 
   <h2>Problem</h2>
-  <p>A team of four built the original for the Fall 2024 Data Dive, on 45,222 records from the 1994 Adult Census dataset. It predicted who earns more than $50K and reported 62.1% accuracy for women. That is worse than always guessing the lower class, and we had not compared the two.</p>
+  <p>Four of us worked on the original for the Fall 2024 Data Dive, on 45,222 records from the 1994 Adult Census dataset. One teammate and I started it and built the main part together. The other two made changes and additions, charts, the slides and the speech. The project predicted who earns more than $50K and reported 62.1% accuracy for women. That is worse than always guessing the lower class, and we had not compared the two.</p>
 
   <h2>What I did</h2>
   <p>In December 2026 I corrected the analysis. The source data wrote each label in two ways, so the model had learned four classes instead of two. The notebook now stops if it finds more than two labels, and every accuracy score sits next to a baseline.</p>
