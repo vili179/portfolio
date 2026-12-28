@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>GenDollar, Vili Dai</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A comparison of income models that looks beyond accuracy, by Vili Dai.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Sans:wght@400..700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav class="wrap" aria-label="Main">
+  <a href="index.html">Jiarui (Vili) Dai</a>
+  <a href="index.html#projects">All projects</a>
+</nav>
+
+<main class="wrap text">
+  <h1>GenDollar</h1>
+  <p class="lead">Showed that an income model with 91% accuracy missed 60% of the women who earn more than $50K.</p>
+  <dl class="facts">
+    <dt>When</dt><dd>Fall 2024, corrected December 2026</dd>
+    <dt>Role</dt><dd>One of four in 2024, then a solo correction in 2026 with AI assistance</dd>
+    <dt>Built with</dt><dd>Python, scikit-learn, PyTorch</dd>
+    <dt>Code</dt><dd><a href="https://github.com/vili179/gendollar-analysis">gendollar-analysis on GitHub</a></dd>
+  </dl>
+
+  <h2>Problem</h2>
+  <p>A team of four built the original for the Fall 2024 Data Dive, on 45,222 records from the 1994 Adult Census dataset. It predicted who earns more than $50K and reported 62.1% accuracy for women. That is worse than always guessing the lower class, and we had not compared the two.</p>
+
+  <h2>What I did</h2>
+  <p>In December 2026 I corrected the analysis. The source data wrote each label in two ways, so the model had learned four classes instead of two. The notebook now stops if it finds more than two labels, and every accuracy score sits next to a baseline.</p>
+  <p>I then compared logistic regression, gradient boosting and a small PyTorch network. I chose the models and the metrics.</p>
+  <figure>
+    <figcaption>For women, accuracy looks high and still hides most of the misses.</figcaption>
+    <table class="bars two">
+      <thead><tr><th scope="col">Logistic regression on 2,939 test rows</th><th scope="col">Score</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Accuracy</th><td><span class="bar" style="--v:.914;--max:1"></span>91.4%</td></tr>
+        <tr><th scope="row">Accuracy of always guessing the lower class</th><td><span class="bar" style="--v:.886;--max:1"></span>88.6%</td></tr>
+        <tr class="key"><th scope="row">High-earning women found</th><td><span class="bar" style="--v:.404;--max:1"></span>40.4%</td></tr>
+      </tbody>
+    </table>
+  </figure>
+
+  <h2>One decision</h2>
+  <p><strong>Gradient boosting is the recommendation, not the neural network.</strong> The PyTorch network scored about the same, and boosting is simpler to train. An early draft also called boosting more stable. I questioned that, the extra tests did not fully support it, and the claim was removed.</p>
+
+  <h2>Result</h2>
+  <p>Gradient boosting found 165 of the 334 high-earning women, against 135 for logistic regression. Most of that gain came from the cutoff. When logistic regression flags as many women as boosting does, 233, it finds 156.</p>
+  <p>All models share one split and one preprocessing pipeline.</p>
+
+  <h2>What I would change</h2>
+  <p>Boosting still misses 169 of the 334. The model for women ranks people well, but the default 0.5 cutoff rejects most high earners. I would test the cutoff next.</p>
+  <p class="next">Next project: <a href="llm-gateway.html">LLM observability gateway</a></p>
+</main>
+</body>
+</html>

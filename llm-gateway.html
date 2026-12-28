@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>LLM observability gateway, Vili Dai</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An LLM gateway with failover and circuit breakers, by Vili Dai.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Sans:wght@400..700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav class="wrap" aria-label="Main">
+  <a href="index.html">Jiarui (Vili) Dai</a>
+  <a href="index.html#projects">All projects</a>
+</nav>
+
+<main class="wrap text">
+  <h1>LLM observability gateway</h1>
+  <p class="lead">Failover raised the success rate from 70% to 100% in a load test with mock providers.</p>
+  <dl class="facts">
+    <dt>When</dt><dd>October 2025, rebuilt December 2026</dd>
+    <dt>Role</dt><dd>Solo, written with AI assistance</dd>
+    <dt>Built with</dt><dd>TypeScript, Express, MongoDB, React, Docker, BigQuery, dbt, Airflow, PySpark</dd>
+    <dt>Code</dt><dd>Private for now</dd>
+  </dl>
+
+  <h2>Problem</h2>
+  <p>An application that depends on one LLM provider fails whenever that provider fails. My first version also hid those failures. When every provider was down, it answered 200 and stored nothing, so its error rate left out the failures it was meant to count.</p>
+
+  <h2>What I did</h2>
+  <p>I set the goals and made the main decisions, and AI wrote most of the code. The gateway tries providers in a fixed order and stores every attempt with its latency and error. A circuit breaker skips a provider that keeps failing. Over 200 automated tests cover failover, breaker states and storage.</p>
+  <p>I also ran the same prompts against three real providers. Those records are modeled in BigQuery with 4 dbt models and checked by 31 data tests, and a local Airflow pipeline runs the steps. A local PySpark job that rebuilds the summary matched dbt on the first day of data.</p>
+  <figure>
+    <figcaption>How a request moves through the gateway</figcaption>
+    <svg viewBox="0 0 480 450" role="img" aria-labelledby="arch">
+      <title id="arch">A client or the React dashboard calls the Express API. The request waits in a queue, and the LLM service tries providers A, B and C in order, each behind its own circuit breaker. Every attempt is stored in MongoDB.</title>
+      <defs><marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 8 4 0 8z"/></marker></defs>
+      <rect class="area" x="1" y="82" width="318" height="274" rx="4"/>
+      <text class="soft" x="18" y="108">Gateway</text>
+      <g class="box">
+        <rect x="70" y="1" width="180" height="46" rx="3"/><text x="160" y="30">Client, dashboard</text>
+        <rect x="90" y="96" width="140" height="42" rx="3"/><text x="160" y="123">Express API</text>
+        <rect x="90" y="166" width="140" height="42" rx="3"/><text x="160" y="193">Request queue</text>
+        <rect x="90" y="236" width="140" height="42" rx="3"/><text x="160" y="263">LLM service</text>
+        <rect x="16" y="306" width="88" height="38" rx="3"/><text x="60" y="331">Breaker</text>
+        <rect x="116" y="306" width="88" height="38" rx="3"/><text x="160" y="331">Breaker</text>
+        <rect x="216" y="306" width="88" height="38" rx="3"/><text x="260" y="331">Breaker</text>
+        <rect x="16" y="402" width="88" height="46" rx="3"/><text x="60" y="431">Groq</text>
+        <rect x="116" y="402" width="88" height="46" rx="3"/><text x="160" y="431">Gemini</text>
+        <rect x="216" y="402" width="106" height="46" rx="3"/><text x="269" y="431">OpenRouter</text>
+        <rect x="372" y="234" width="106" height="46" rx="3"/><text x="425" y="263">MongoDB</text>
+      </g>
+      <g class="wire">
+        <path d="M160 47V94"/><path d="M160 138V164"/><path d="M160 208V234"/>
+        <path d="M130 278 66 304"/><path d="M160 278V304"/><path d="M190 278 254 304"/>
+        <path d="M60 344V400"/><path d="M160 344V400"/><path d="M260 344V400"/><path d="M230 257H370"/>
+      </g>
+      <text class="soft" x="330" y="222" text-anchor="middle">every attempt</text>
+    </svg>
+  </figure>
+
+  <h2>One decision</h2>
+  <p><strong>A recovering provider gets one trial call.</strong> After the cool-down, one request tests the provider and the others skip it. Letting every waiting request through could overload a provider that has just come back.</p>
+
+  <h2>Result</h2>
+  <figure>
+    <figcaption>Failover kept every request answered. Its added delay disappeared with the circuit breaker on.</figcaption>
+    <table class="bars">
+      <thead><tr><th scope="col">Scenario</th><th scope="col">Success</th><th scope="col">95% of requests finish within</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Three healthy providers</th><td>100.0%</td><td><span class="bar" style="--v:72.8;--max:131.7"></span>72.8 ms</td></tr>
+        <tr><th scope="row">One failing provider, no failover</th><td>70.0%</td><td><span class="bar" style="--v:72.2;--max:131.7"></span>72.2 ms</td></tr>
+        <tr><th scope="row">Failover, no breaker</th><td>100.0%</td><td><span class="bar" style="--v:131.7;--max:131.7"></span>131.7 ms</td></tr>
+        <tr class="key"><th scope="row">Failover with breaker</th><td>100.0%</td><td><span class="bar" style="--v:71.7;--max:131.7"></span>71.7 ms</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Load test with mock providers. The first provider was set to fail 30% of its calls and the backups never to fail. Each value is the median of three 60-second rounds with 20 workers. Differences of a few milliseconds are noise.</p>
+  </figure>
+
+  <h2>What I would change</h2>
+  <p>Breaker state and the queue live in one process, so a second instance would not share them. I would move that state to a shared store before running two.</p>
+  <p>The timeout applies to each provider. With three providers and the 15-second default, a request can take 45 seconds plus its time in the queue. I would add one deadline for the whole request.</p>
+  <p class="next">Next project: <a href="stylesound.html">StyleSound</a></p>
+</main>
+</body>
+</html>

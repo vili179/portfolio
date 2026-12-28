@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>StyleSound, Vili Dai</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An app that suggests songs for an outfit photo, by Vili Dai.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Sans:wght@400..700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav class="wrap" aria-label="Main">
+  <a href="index.html">Jiarui (Vili) Dai</a>
+  <a href="index.html#projects">All projects</a>
+</nav>
+
+<main class="wrap text">
+  <h1>StyleSound</h1>
+  <p class="lead">Finds the main color of an outfit in 89.7% of 957 unseen photos, then suggests five songs.</p>
+  <dl class="facts">
+    <dt>When</dt><dd>Rewritten December 2026</dd>
+    <dt>Role</dt><dd>Project manager of the four-person prototype, then a solo rewrite with AI assistance</dd>
+    <dt>Built with</dt><dd>Python, FastAPI, PostgreSQL, PyTorch, ONNX Runtime, Docker</dd>
+    <dt>Demo</dt><dd><a href="https://stylesound.onrender.com">stylesound.onrender.com</a></dd>
+    <dt>Code</dt><dd><a href="https://github.com/vili179/StyleSound">StyleSound on GitHub</a></dd>
+  </dl>
+
+  <h2>Problem</h2>
+  <p>StyleSound is for people who can never decide which song to put on a story. You upload a photo of your outfit and get five songs. The first prototype took the most common color of the whole photo, background included. That is the right color of the outfit in only 27.3% of photos.</p>
+
+  <h2>What I did</h2>
+  <p>I rewrote it with AI assistance. A segmentation model that I fine-tuned finds the clothes, and their colors are turned into a mood. PostgreSQL then ranks about 10,500 songs by how close they are to that mood.</p>
+  <p>Profiling showed that the model was not the slow part. Grouping colors took about 78 of 108 ms per photo. Faster color code and four processes raised throughput from 10.7 to 60.2 requests per second on a 4-core CPU. A second model for accessories later brought it down to 36.0.</p>
+  <figure>
+    <img src="stylesound.png" width="1280" height="860" alt="StyleSound showing a blue suit, its colors, and a list of suggested songs with a reason for each.">
+  </figure>
+
+  <h2>One decision</h2>
+  <p><strong>Fine-tune a small model, although a pretrained one finds clothes as well.</strong> The pretrained model only knows "clothes". Mine separates tops, bottoms and full-length garments. The cost is a training pipeline to maintain.</p>
+
+  <h2>Result</h2>
+  <figure>
+    <figcaption>Finding the clothes first gives the right main color in most photos.</figcaption>
+    <table class="bars two">
+      <thead><tr><th scope="col">Method</th><th scope="col">Photos with the right main color</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Whole photo, as in the first prototype</th><td><span class="bar" style="--v:.273;--max:1"></span>27.3%</td></tr>
+        <tr><th scope="row">Pretrained MediaPipe model</th><td><span class="bar" style="--v:.879;--max:1"></span>87.9%</td></tr>
+        <tr class="key"><th scope="row">Fine-tuned model</th><td><span class="bar" style="--v:.897;--max:1"></span>89.7%</td></tr>
+      </tbody>
+    </table>
+    <p class="note">957 photos kept out of training and tuning, compared with outlines drawn by people. The two models are tied within the margin of error.</p>
+  </figure>
+  <p>An early comparison fed the pretrained model pixel values on the wrong scale. Nothing crashed and the masks looked plausible, but the mistake made my model look better than it was.</p>
+
+  <h2>What I would change</h2>
+  <p>The test photos are mostly fashion photography. Mirror selfies in dim rooms are harder and are closer to what people upload, so I would label a set of those and test on it next. How well the songs fit an outfit is not measured yet either.</p>
+  <p class="next">Next project: <a href="gendollar.html">GenDollar</a></p>
+</main>
+</body>
+</html>
