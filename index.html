@@ -2,12 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Vili Dai, software and data projects</title>
+<title>Vili Dai, software, data and machine learning projects</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Vili Dai builds data and AI tools and is looking for a Summer 2027 software or data internship.">
+<meta name="description" content="Vili Dai builds software and AI tools and is looking for a Summer 2027 internship in software, data or machine learning.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Jiarui (Vili) Dai">
-<meta property="og:description" content="I build reliable data and AI tools. Looking for a Summer 2027 software or data internship.">
+<meta property="og:description" content="I build software and AI tools. Looking for a Summer 2027 internship in software, data or machine learning.">
 <meta property="og:image" content="https://vili179.github.io/portfolio/stylesound.jpg">
 <link rel="icon" href="icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -25,14 +25,23 @@
 </nav>
 
 <header class="wrap" id="top">
+  <div>
   <h1>Jiarui (Vili) Dai</h1>
-  <p class="lead">I build reliable data and AI tools. Looking for a Summer 2027 software or data internship.</p>
-  <p>Last summer I built semantic search for the Mantis platform in the <a href="https://compbio.mit.edu/">Kellis Lab at MIT CSAIL</a>. I study Information Sciences + Data Science and Statistics at the University of Illinois Urbana-Champaign, graduating May 2028, with a 3.95 GPA.</p>
+  <p class="lead">I build software and AI tools. Looking for a Summer 2027 internship in software, data or machine learning.</p>
+  <p>Last summer I built semantic search for the Mantis platform in the <a href="https://compbio.mit.edu/">Kellis Lab at MIT CSAIL</a>.</p>
   <p class="buttons">
     <a class="button main" href="Jiarui_Vili_Dai_Resume.pdf">Resume</a>
     <a class="button" href="https://github.com/vili179">GitHub</a>
     <a class="button" href="https://www.linkedin.com/in/jiarui-vili-dai179">LinkedIn</a>
   </p>
+  </div>
+  <dl class="facts">
+    <dt>School</dt><dd>University of Illinois Urbana-Champaign</dd>
+    <dt>Dual degree</dt><dd>B.S. in Information Sciences + Data Science<br>B.S. in Statistics</dd>
+    <dt>Graduating</dt><dd>May 2028</dd>
+    <dt>GPA</dt><dd>3.95/4.0</dd>
+    <dt>Honors</dt><dd>James Scholar Honors Program, Dean's List</dd>
+  </dl>
 </header>
 
 <main>
@@ -43,10 +52,10 @@
     <a class="frame shot" href="llm-gateway.html"><img src="dashboard-card.png" width="1120" height="840" alt="Dashboard with mock providers: 5 of 303 requests failed, and the circuit breaker of the first of three providers is open."></a>
     <div>
       <h3><a href="llm-gateway.html">LLM Observability Gateway</a></h3>
-      <p>Keeps an application answering when its LLM provider goes down. In a load test with mock providers, where the first fails 30% of calls and the backups never fail, failover raised the success rate from 70% to 100%.</p>
+      <p>I built a gateway that switches to the next LLM provider when one fails. That raised the success rate from 70% to 100% in a load test with mock providers, where the first fails 30% of calls and the backups never fail.</p>
       <dl class="facts">
         <dt>Role</dt><dd>Solo</dd>
-        <dt>Built with</dt><dd>TypeScript, Express, MongoDB, Redis</dd>
+        <dt>Built with</dt><dd>TypeScript, Express, MongoDB, Redis, BigQuery, dbt</dd>
       </dl>
       <p class="links"><a href="llm-gateway.html" aria-label="Read about the LLM Observability Gateway">Read more</a> <a href="https://github.com/vili179/llm-observability-gateway">GitHub</a></p>
     </div>
@@ -56,7 +65,7 @@
     <a class="frame shot" href="stylesound.html"><img src="stylesound-card.jpg" width="1120" height="840" alt="StyleSound with a photo of a white blazer over a navy top, the colors it found, and the mood: Relaxing, a little soft."></a>
     <div>
       <h3><a href="stylesound.html">StyleSound</a></h3>
-      <p>Suggests five songs for a photo of your outfit. It gets the main color right in 89.7% of 957 unseen photos, against 26.8% when it reads the whole photo.</p>
+      <p>Suggests five songs for a photo of your outfit. I fine-tuned a segmentation model on 15,000 photos to find the clothes. The main color is now right in 89.7% of 957 unseen photos. Reading the whole photo, as our prototype did, gets 26.8%.</p>
       <dl class="facts">
         <dt>Role</dt><dd>Led the team at a hackathon and a datathon, then rewrote it alone</dd>
         <dt>Built with</dt><dd>Python, FastAPI, PostgreSQL, PyTorch</dd>
@@ -78,7 +87,7 @@
     </figure>
     <div>
       <h3><a href="gendollar.html">GenDollar</a></h3>
-      <p>A model was 91% accurate at predicting which women earn more than $50K, and still missed 60% of the women who do.</p>
+      <p>I corrected our income model and found what its accuracy was hiding. At 91% for women, it still missed 60% of those who earn more than $50K. Gradient boosting finds more of them, mostly because it predicts the higher income more often.</p>
       <dl class="facts">
         <dt>Role</dt><dd>Built the main part with one teammate in a team of four, then corrected it alone in 2026</dd>
         <dt>Built with</dt><dd>Python, scikit-learn, PyTorch</dd>
@@ -88,37 +97,91 @@
   </article>
 </section>
 
-<section class="wrap text" id="experience">
+<section class="wrap" id="experience">
   <h2>Experience</h2>
-  <h3>Software Engineering Rising Scholar</h3>
-  <p class="note">MIT AI Mantis Rising Scholars Program, <a href="https://compbio.mit.edu/">Kellis Lab</a>, CSAIL. May to August 2026, remote.</p>
-  <p><a href="https://mantis.csail.mit.edu/about/">Mantis</a> turns large text collections into interactive maps. I built the search that lets admins find user logs by meaning, and merged the backend to main. The embeddings had 4,096 dimensions and pgvector's index allows 2,000, so I cut them to 1,024 and renormalized them. I also fixed a Next.js proxy that could hold a request open for 2 hours. It now stops after 5 minutes.</p>
-  <h3>Undergraduate Researcher, AI Health Coach for Older Adults</h3>
-  <p class="note"><a href="https://infoaccesslab.web.illinois.edu/people/">Information Experience and Accessibility Lab</a>, University of Illinois. August 2025 to May 2026.</p>
-  <p>I corrected more than 150 exercise records by hand, because many of the AI-written descriptions were repetitive or unrealistic. I also wrote tone and safety rules for the chatbot, based on published research, and tested its answers with simulated user questions.</p>
-  <p class="note">Paper from this project, by Abhinav Choudhry, Prof. Rachel F. Adler and five co-authors: <a href="https://arxiv.org/abs/2512.14641">Creating Opportunities: Co-designing an mHealth App with Older Adults</a></p>
-  <h3>Undergraduate Researcher, AI Data Center Atlas</h3>
-  <p class="note"><a href="https://ischool.illinois.edu/">School of Information Sciences</a>, University of Illinois. August to December 2025.</p>
-  <p>Many data centers are listed under an LLC or a code name. I traced the companies behind them in a team dataset of 600+ sites in 40+ U.S. states, and added power contracts, construction status and tax incentives. When two sources disagreed, I marked the record and we checked it by hand.</p>
-  <p class="note">Paper from this project, by Anita Nikolich: <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7147618">From Mining to Compute: Site Conversion, Speculative Development, and the Assembly of U.S. AI Infrastructure</a></p>
+
+  <article class="row">
+    <div class="when">
+      <p>May to August 2026</p>
+      <p class="note"><a href="https://compbio.mit.edu/">Kellis Lab</a>, MIT CSAIL<br>Remote</p>
+    </div>
+    <div>
+      <h3>Software Engineering Rising Scholar</h3>
+      <p class="note">MIT AI Mantis Rising Scholars Program. <a href="https://mantis.csail.mit.edu/about/">Mantis</a> turns large text collections into interactive maps.</p>
+      <ul>
+        <li>Built semantic search, so admins can find user logs by meaning. The Django and Celery backend is merged to main.</li>
+        <li>Unblocked the search index. The embeddings had 4,096 dimensions and a pgvector index allows 2,000, so I cut them to 1,024, renormalized them and confirmed with <code>EXPLAIN ANALYZE</code> that queries use the index.</li>
+        <li>Stopped requests from holding a Next.js proxy open for up to 2 hours. Responses now stream, and the limit is 5 minutes.</li>
+      </ul>
+      <figure class="flow">
+        <figcaption>How the search works</figcaption>
+        <p>When a log is saved</p>
+        <ol><li>Celery job picks up the log</li><li>Model returns 4,096 numbers</li><li>Cut to 1,024 and renormalize</li><li>Store in pgvector</li></ol>
+        <p>When an admin searches</p>
+        <ol><li>Query in plain words</li><li>Same model, same cut</li><li>Compare by cosine similarity</li><li>Closest logs first</li></ol>
+      </figure>
+    </div>
+  </article>
+
+  <article class="row">
+    <div class="when">
+      <p>August 2025 to May 2026</p>
+      <p class="note"><a href="https://infoaccesslab.web.illinois.edu/people/">Information Experience and Accessibility Lab</a>, University of Illinois Urbana-Champaign</p>
+    </div>
+    <div>
+      <h3>Undergraduate Researcher, AI Health Coach for Older Adults</h3>
+      <ul>
+        <li>Corrected more than 150 exercise records by hand. Many of the AI-written ones described repetitive or unrealistic movements.</li>
+        <li>Wrote tone and safety rules for the chatbot, based on published research, and checked its answers to simulated user questions.</li>
+        <li>Prototyped daily streaks, progress tracking and challenges in Figma with a teammate.</li>
+      </ul>
+      <p class="note">Paper from this project, by Abhinav Choudhry, Prof. Rachel F. Adler and five co-authors: <a href="https://arxiv.org/abs/2512.14641">Creating Opportunities: Co-designing an mHealth App with Older Adults</a></p>
+    </div>
+  </article>
+
+  <article class="row">
+    <div class="when">
+      <p>August to December 2025</p>
+      <p class="note"><a href="https://ischool.illinois.edu/">School of Information Sciences</a>, University of Illinois Urbana-Champaign</p>
+    </div>
+    <div>
+      <h3>Undergraduate Researcher, AI Data Center Atlas</h3>
+      <ul>
+        <li>Traced the companies behind data centers that are listed under an LLC or a code name.</li>
+        <li>Extended a team dataset of 600+ sites in 40+ U.S. states with power contracts, construction status and tax incentives.</li>
+        <li>Flagged records whose sources disagreed, and we settled them by hand.</li>
+      </ul>
+      <p class="note">Paper from this project, by Anita Nikolich: <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7147618">From Mining to Compute: Site Conversion, Speculative Development, and the Assembly of U.S. AI Infrastructure</a></p>
+    </div>
+  </article>
 </section>
 
-<section class="wrap text" id="award">
+<section class="wrap" id="award">
   <h2>Award</h2>
-  <h3>PlanIt, 3rd place and Audience Choice Award</h3>
-  <p class="note">Dev Ada Competition, Spring 2025. Team project. <a href="https://github.com/emb0ro/devada-2025">Code on GitHub</a></p>
-  <p>PlanIt is a Chrome extension for PrairieLearn, a homework site used in University of Illinois courses. It collects the assignments of every course into two tables. After the competition I added the switch that turns it on and off.</p>
-  <img src="planit.png" width="1478" height="620" alt="PlanIt with made-up courses: one table of assignments in progress, one of completed assignments, and the switch.">
+  <article class="row">
+    <div class="when">
+      <p>Spring 2025</p>
+      <p class="note">Dev Ada Competition<br>Team project<br><a href="https://github.com/emb0ro/devada-2025">Code on GitHub</a></p>
+    </div>
+    <div>
+      <h3>PlanIt, 3rd place and Audience Choice Award</h3>
+      <p>Helped build a Chrome extension for PrairieLearn, a homework site used in courses at the University of Illinois Urbana-Champaign. It collects the assignments of every course into two tables. After the competition I added the switch that turns it on and off.</p>
+      <img src="planit.png" width="1478" height="620" alt="PlanIt with made-up courses: one table of assignments in progress, one of completed assignments, and the switch.">
+    </div>
+  </article>
 </section>
 
-<section class="wrap text" id="about">
+<section class="wrap row" id="about">
   <h2>About</h2>
-  <p>The three projects above have one thing in common: a first version that was wrong. The first StyleSound counted colors over the whole photo, so a white wall could beat the shirt. The first gateway answered 200 when every provider had failed. GenDollar reported 62.1% accuracy for women, when always guessing the lower class scores 88.6%.</p>
-  <p>I went back to all three in December 2026. What I fixed, and what is still weak, is on each project page.</p>
+  <div>
+    <p>I'm a dual degree student in information science and statistics at the University of Illinois Urbana-Champaign, and I build software and AI tools.</p>
+    <p>Two of my projects came out of campus competitions. I helped build PlanIt, which pulls homework from every PrairieLearn course into one place. StyleSound picks songs for outfit photos. I led its team at a hackathon, then rewrote the whole app by myself and fine-tuned the model that finds the clothes.</p>
+    <p>I'm looking for a Summer 2027 internship in software, data or machine learning.</p>
+  </div>
 </section>
 </main>
 
-<footer class="wrap text" id="email">
+<footer class="wrap row" id="email">
   <h2>Email</h2>
   <p class="mail"><a href="mailto:vili.dai179@gmail.com">vili.dai179@gmail.com</a> <button type="button" id="copy" aria-live="polite">Copy address</button></p>
 </footer>
