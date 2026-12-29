@@ -78,7 +78,8 @@ figure.frame, .try { padding: 24px; }
 .row ul { margin: 0 0 16px; padding-left: 20px; }
 .row li + li { margin-top: 8px; }
 .when p { margin: 0 0 4px; }
-.when p:first-child { font-weight: 600; }
+.logo { width: 150px; margin-bottom: 16px; }
+.when p:first-of-type { font-weight: 600; }
 .flow { margin: 28px 0 0; padding: 20px 24px 24px; border: 1px solid var(--line); border-radius: 4px; }
 .flow figcaption { margin-bottom: 12px; }
 .flow p { margin: 0 0 8px; color: var(--soft); font-size: 16px; }
@@ -95,7 +96,7 @@ img { display: block; width: 100%; height: auto; }
 
 main.text h2 { margin: 56px 0 10px; font-size: 24px; }
 main.text figure { margin: 32px 0; }
-main.text img, #award img { border: 1px solid var(--line); border-radius: 4px; }
+main.text img, #award img:not(.logo) { border: 1px solid var(--line); border-radius: 4px; }
 figcaption { margin-bottom: 16px; font-size: 18px; font-weight: 600; line-height: 1.4; }
 figure .note { margin: 14px 0 0; }
 .next { margin: 72px 0 0; padding-top: 16px; border-top: 1px solid var(--line); }

@@ -27,7 +27,8 @@
   <dl class="facts">
     <dt>When</dt><dd>October 2025, rebuilt December 2026</dd>
     <dt>Role</dt><dd>Solo</dd>
-    <dt>Built with</dt><dd>TypeScript, Express, MongoDB, React, Docker, Redis, Kubernetes, OpenTelemetry, BigQuery, dbt, Airflow, PySpark</dd>
+    <dt>Built with</dt><dd>TypeScript, Express, MongoDB, React, Docker, Redis, Kubernetes, OpenTelemetry, BigQuery, dbt, Airflow, PySpark, Tableau</dd>
+    <dt>Dashboard</dt><dd><a href="https://public.tableau.com/app/profile/vili.dai/viz/LLMgatewayprovidercomparison/Providercomparison">Provider comparison on Tableau Public</a></dd>
     <dt>Code</dt><dd><a href="https://github.com/vili179/llm-observability-gateway">llm-observability-gateway on GitHub</a></dd>
   </dl>
 
@@ -102,7 +103,7 @@
     <p class="note">Load test with mock providers. The first provider was set to fail 30% of its calls and the backups never to fail. Each value is the median of three 60-second rounds with 20 workers. Differences of a few milliseconds are noise.</p>
   </figure>
 
-  <p>I also sent the same 35 prompts to three real providers on each of three days, and 305 of the 315 calls returned text. Each provider ran a different model, so I do not rank them. The records are modeled in BigQuery with 4 dbt models and checked by 31 data tests. A local PySpark job computes the summary a second time, and it matches.</p>
+  <p>I also sent the same 35 prompts to three real providers on each of three days, and 305 of the 315 calls returned text. A <a href="https://public.tableau.com/app/profile/vili.dai/viz/LLMgatewayprovidercomparison/Providercomparison">Tableau dashboard</a> compares their latency, failures and list cost. Each provider ran a different model, so I do not rank them. The records are modeled in BigQuery with 4 dbt models and checked by 31 data tests. A local PySpark job computes the summary a second time, and it matches.</p>
 
   <h2>What I would change</h2>
   <p>The queue lives in one process, even when several instances run. Waiting requests are lost when that process dies. I would move the queue to a shared store.</p>
