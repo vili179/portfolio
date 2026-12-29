@@ -44,7 +44,7 @@
   <p>The gateway sends a request to the next provider when one fails, and stores every attempt with its latency and error.</p>
   <p>Two instances can share their state through Redis and fall back to their own when Redis is down. In a local Kubernetes test, every request got an answer while pods were deleted and broken versions rolled out. The scripts for AWS deployed a demo to one EC2 instance once, on December 28, and deleted it again. 283 backend tests run in CI.</p>
   <figure class="try">
-    <figcaption>Try it: select a provider to take it down or bring it back.</figcaption>
+    <figcaption>Select a provider to take it down or bring it back.</figcaption>
     <div class="providers">
       <button type="button" id="orb-a" aria-pressed="true"><b>Provider A</b><span>Down</span></button>
       <button type="button" id="orb-b" aria-pressed="false"><b>Provider B</b><span>Up</span></button>
