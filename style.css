@@ -19,7 +19,8 @@ body {
 }
 
 .wrap { max-width: 1160px; margin-inline: auto; padding-inline: max(4vw, 20px); }
-section, footer { padding-top: 104px; }
+section, footer { padding-top: 96px; }
+#projects { padding-top: 72px; }
 footer, main.text { padding-bottom: 104px; }
 /* Text stops at 700px but keeps the left edge of the wide sections. */
 .text > *, #top > * { max-width: 700px; }
@@ -44,7 +45,7 @@ nav a, .links a, .mail a, .next a { display: inline-block; padding-block: 10px; 
 nav { padding-top: 16px; font-size: 16px; }
 .links { margin: 0; }
 
-#top { padding-top: 88px; }
+#top { padding-top: 64px; }
 main.text { padding-top: 64px; }
 .buttons { display: flex; flex-wrap: wrap; gap: 12px; margin: 28px 0 0; }
 .button, button {
@@ -61,11 +62,12 @@ main.text { padding-top: 64px; }
 .button:hover, button:hover { box-shadow: 0 0 0 1px var(--accent); }
 .main { background: var(--accent); color: #fff; }
 
-.card { display: grid; grid-template-columns: minmax(0, 560px) minmax(0, 1fr); gap: 24px 56px; align-items: center; }
+.card { display: grid; grid-template-columns: minmax(0, 560px) minmax(0, 1fr); gap: 24px 56px; align-items: start; }
 .card + .card { margin-top: 88px; }
 .card h3 { margin: 0 0 10px; font-size: 24px; }
 .frame { display: flex; flex-direction: column; justify-content: center; width: 100%; min-height: 420px; margin: 0; border: 1px solid var(--line); border-radius: 4px; }
-figure.frame { padding: 24px; }
+figure.frame, .try { padding: 24px; }
+.try { border: 1px solid var(--line); border-radius: 4px; }
 .shot { overflow: hidden; }
 .facts { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 6px 12px; margin: 0 0 14px; font-size: 16px; line-height: 1.5; }
 .facts dt { color: var(--soft); }
@@ -74,7 +76,7 @@ img { display: block; width: 100%; height: auto; }
 
 main.text h2 { margin: 56px 0 10px; font-size: 24px; }
 main.text figure { margin: 32px 0; }
-main.text img { border: 1px solid var(--line); border-radius: 4px; }
+main.text img, #award img { border: 1px solid var(--line); border-radius: 4px; }
 figcaption { margin-bottom: 16px; font-size: 18px; font-weight: 600; line-height: 1.4; }
 figure .note { margin: 14px 0 0; }
 .next { margin: 72px 0 0; padding-top: 16px; border-top: 1px solid var(--line); }
@@ -143,7 +145,7 @@ marker path { fill: var(--soft); }
 @media (max-width: 480px) {
   nav { gap: 0 20px; }
   .button { padding-inline: 16px; }
-  figure.frame { padding: 18px 16px; }
+  figure.frame, .try { padding: 18px 16px; }
   .providers button { padding: 14px 10px; }
   .pick { grid-template-columns: minmax(0, 1fr); }
   .pick button { flex-direction: row; align-items: center; }

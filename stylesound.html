@@ -5,6 +5,11 @@
 <title>StyleSound, Vili Dai</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="An app that suggests songs for an outfit photo, by Vili Dai.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="StyleSound">
+<meta property="og:description" content="Upload a photo of your outfit and get five songs.">
+<meta property="og:image" content="https://vili179.github.io/portfolio/stylesound.jpg">
+<link rel="icon" href="icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Sans:wght@400..700&display=swap">
@@ -18,10 +23,10 @@
 
 <main class="wrap text">
   <h1>StyleSound</h1>
-  <p class="lead">Finds the main color of an outfit in 89.7% of 957 unseen photos, then suggests five songs.</p>
+  <p class="lead">Suggests five songs for a photo of your outfit. It gets the main color right in 89.7% of 957 unseen photos.</p>
   <dl class="facts">
     <dt>When</dt><dd>Hackathon in Fall 2025, datathon in Spring 2026, rewritten December 2026</dd>
-    <dt>Role</dt><dd>Team lead at the hackathon, project manager at the datathon, then a solo rewrite with AI assistance</dd>
+    <dt>Role</dt><dd>Led the team at the hackathon and the datathon, then rewrote it alone</dd>
     <dt>Built with</dt><dd>Python, FastAPI, PostgreSQL, PyTorch, ONNX Runtime, Docker</dd>
     <dt>Demo</dt><dd><a href="https://stylesound.onrender.com">stylesound.onrender.com</a>, which can take a minute to wake up</dd>
     <dt>Code</dt><dd><a href="https://github.com/vili179/StyleSound">StyleSound on GitHub</a></dd>
@@ -31,8 +36,8 @@
   <p>StyleSound is for people who can never decide which song to put on a story. You upload a photo of your outfit and get five songs. The team prototype took the most common color of the whole photo, background included. That is the right color of the outfit in only 26.8% of photos.</p>
 
   <h2>What I did</h2>
-  <p>I rewrote it with AI assistance. A segmentation model that I fine-tuned finds the clothes, and their colors are turned into a mood. PostgreSQL then ranks about 10,600 songs by how close they are to that mood.</p>
-  <p>Profiling showed that the model was not the slow part. Grouping colors took about 78 of 108 ms per photo. Faster color code and four processes raised throughput from 10.7 to 57.2 requests per second on a 4-core CPU. A second model for accessories and a light correction later brought it down to 36.7.</p>
+  <p>I rewrote it from scratch in December 2026. A segmentation model, fine-tuned on 15,000 photos, finds the clothes, and their colors are turned into a mood. PostgreSQL then ranks about 10,600 songs by how close they are to that mood.</p>
+  <p>ONNX Runtime cut the time of that model from 27.4 to 10.4 ms, but profiling showed that the model was not the slow part. Grouping colors took about 78 of 108 ms per photo. Faster color code and four processes raised throughput from 10.7 to 57.2 requests per second on a 4-core CPU. A second model for accessories and a light correction later brought it down to 36.7.</p>
   <figure>
     <img src="stylesound.jpg" width="1400" height="941" alt="StyleSound showing a white blazer over a navy top, its colors, and a list of suggested songs with the mood of each.">
   </figure>

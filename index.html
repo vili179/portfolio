@@ -5,6 +5,11 @@
 <title>Vili Dai, software and data projects</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Vili Dai builds data and AI tools and is looking for a Summer 2027 software or data internship.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Jiarui (Vili) Dai">
+<meta property="og:description" content="I build reliable data and AI tools. Looking for a Summer 2027 software or data internship.">
+<meta property="og:image" content="https://vili179.github.io/portfolio/stylesound.jpg">
+<link rel="icon" href="icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Sans:wght@400..700&display=swap">
@@ -22,9 +27,9 @@
 <header class="wrap" id="top">
   <h1>Jiarui (Vili) Dai</h1>
   <p class="lead">I build reliable data and AI tools. Looking for a Summer 2027 software or data internship.</p>
-  <p class="note">Information Sciences + Data Science and Statistics at the University of Illinois Urbana-Champaign, graduating May 2028. In summer 2026 I built semantic search at <a href="#experience">Mantis AI, MIT CSAIL</a>.</p>
+  <p>Last summer I built semantic search for the Mantis platform in the <a href="https://compbio.mit.edu/">Kellis Lab at MIT CSAIL</a>. I study Information Sciences + Data Science and Statistics at the University of Illinois Urbana-Champaign, graduating May 2028, with a 3.95 GPA.</p>
   <p class="buttons">
-    <a class="button main" href="Jiarui_Vili_Dai_Resume.pdf">Resume (PDF)</a>
+    <a class="button main" href="Jiarui_Vili_Dai_Resume.pdf">Resume</a>
     <a class="button" href="https://github.com/vili179">GitHub</a>
     <a class="button" href="https://www.linkedin.com/in/jiarui-vili-dai179">LinkedIn</a>
   </p>
@@ -35,25 +40,15 @@
   <h2>Projects</h2>
 
   <article class="card" id="llm-gateway">
-    <figure class="frame">
-      <figcaption>Try it: select a provider to take it down or bring it back.</figcaption>
-      <div class="providers">
-        <button type="button" id="orb-a" aria-pressed="true"><b>Provider A</b><span>Down</span></button>
-        <button type="button" id="orb-b" aria-pressed="false"><b>Provider B</b><span>Up</span></button>
-        <button type="button" id="orb-c" aria-pressed="false"><b>Provider C</b><span>Up</span></button>
-      </div>
-      <p id="says" role="status">A failed, so B answered. The caller gets one normal response.</p>
-      <p class="note">An illustration of the failover order. It makes no real calls.</p>
-    </figure>
+    <a class="frame shot" href="llm-gateway.html"><img src="dashboard-card.png" width="1120" height="840" alt="Dashboard with mock providers: 5 of 303 requests failed, and the circuit breaker of the first of three providers is open."></a>
     <div>
-      <h3><a href="llm-gateway.html">LLM observability gateway</a></h3>
-      <p>Failover raised the success rate from 70% to 100% in a load test with mock providers.</p>
+      <h3><a href="llm-gateway.html">LLM Observability Gateway</a></h3>
+      <p>Keeps an application answering when its LLM provider goes down. In a load test with mock providers, where the first fails 30% of calls and the backups never fail, failover raised the success rate from 70% to 100%.</p>
       <dl class="facts">
-        <dt>Role</dt><dd>Solo, written with AI assistance</dd>
-        <dt>Built with</dt><dd>TypeScript, Express, MongoDB, React</dd>
-        <dt>Code</dt><dd>Private for now</dd>
+        <dt>Role</dt><dd>Solo</dd>
+        <dt>Built with</dt><dd>TypeScript, Express, MongoDB, Redis</dd>
       </dl>
-      <p class="links"><a href="llm-gateway.html" aria-label="Read about the LLM observability gateway">Read more</a></p>
+      <p class="links"><a href="llm-gateway.html" aria-label="Read about the LLM Observability Gateway">Read more</a> <a href="https://github.com/vili179/llm-observability-gateway">GitHub</a></p>
     </div>
   </article>
 
@@ -61,9 +56,9 @@
     <a class="frame shot" href="stylesound.html"><img src="stylesound-card.jpg" width="1120" height="840" alt="StyleSound with a photo of a white blazer over a navy top, the colors it found, and the mood: Relaxing, a little soft."></a>
     <div>
       <h3><a href="stylesound.html">StyleSound</a></h3>
-      <p>Finds the main color of an outfit in 89.7% of 957 unseen photos, then suggests five songs.</p>
+      <p>Suggests five songs for a photo of your outfit. It gets the main color right in 89.7% of 957 unseen photos, against 26.8% when it reads the whole photo.</p>
       <dl class="facts">
-        <dt>Role</dt><dd>Team lead at the hackathon, project manager at the datathon, then a solo rewrite with AI assistance</dd>
+        <dt>Role</dt><dd>Led the team at a hackathon and a datathon, then rewrote it alone</dd>
         <dt>Built with</dt><dd>Python, FastAPI, PostgreSQL, PyTorch</dd>
       </dl>
       <p class="links"><a href="stylesound.html" aria-label="Read about StyleSound">Read more</a> <a href="https://stylesound.onrender.com">Demo</a> <a href="https://github.com/vili179/StyleSound">GitHub</a></p>
@@ -83,9 +78,9 @@
     </figure>
     <div>
       <h3><a href="gendollar.html">GenDollar</a></h3>
-      <p>Showed that an income model with 91% accuracy missed 60% of the women who earn more than $50K.</p>
+      <p>A model was 91% accurate at predicting which women earn more than $50K, and still missed 60% of the women who do.</p>
       <dl class="facts">
-        <dt>Role</dt><dd>Built the main part with one teammate in a team of four in 2024, then a solo correction in 2026 with AI assistance</dd>
+        <dt>Role</dt><dd>Built the main part with one teammate in a team of four, then corrected it alone in 2026</dd>
         <dt>Built with</dt><dd>Python, scikit-learn, PyTorch</dd>
       </dl>
       <p class="links"><a href="gendollar.html" aria-label="Read about GenDollar">Read more</a> <a href="https://github.com/vili179/gendollar-analysis">GitHub</a></p>
@@ -95,20 +90,31 @@
 
 <section class="wrap text" id="experience">
   <h2>Experience</h2>
-  <h3>Software Engineering, MIT AI Mantis Rising Scholars Program</h3>
-  <p class="note">Mantis AI, MIT CSAIL, Kellis Lab. May to August 2026, remote.</p>
-  <p>I built semantic search over the platform's user logs and merged the backend to main. The embeddings had 4,096 dimensions and pgvector's index allows 2,000, so I truncated them to 1,024 and renormalized them. EXPLAIN ANALYZE confirmed that queries used the index.</p>
+  <h3>Software Engineering Rising Scholar</h3>
+  <p class="note">MIT AI Mantis Rising Scholars Program, <a href="https://compbio.mit.edu/">Kellis Lab</a>, CSAIL. May to August 2026, remote.</p>
+  <p><a href="https://mantis.csail.mit.edu/about/">Mantis</a> turns large text collections into interactive maps. I built the search that lets admins find user logs by meaning, and merged the backend to main. The embeddings had 4,096 dimensions and pgvector's index allows 2,000, so I cut them to 1,024 and renormalized them. I also fixed a Next.js proxy that could hold a request open for 2 hours. It now stops after 5 minutes.</p>
   <h3>Undergraduate Researcher, AI Health Coach for Older Adults</h3>
-  <p class="note">School of Information Sciences, University of Illinois Urbana-Champaign. August 2025 to May 2026.</p>
-  <p>I designed prompts with tone and safety rules for a chatbot for older adults, checked its answers to simulated user questions, and cleaned 150+ exercise records that it uses.</p>
+  <p class="note"><a href="https://infoaccesslab.web.illinois.edu/people/">Information Experience and Accessibility Lab</a>, University of Illinois. August 2025 to May 2026.</p>
+  <p>I corrected more than 150 exercise records by hand, because many of the AI-written descriptions were repetitive or unrealistic. I also wrote tone and safety rules for the chatbot, based on published research, and tested its answers with simulated user questions.</p>
+  <p class="note">Paper from this project, by Abhinav Choudhry, Prof. Rachel F. Adler and five co-authors: <a href="https://arxiv.org/abs/2512.14641">Creating Opportunities: Co-designing an mHealth App with Older Adults</a></p>
   <h3>Undergraduate Researcher, AI Data Center Atlas</h3>
-  <p class="note">School of Information Sciences, University of Illinois Urbana-Champaign. August to December 2025.</p>
-  <p>I extended a dataset of 600+ data centers across 40+ U.S. states and identified the companies behind LLCs and code names.</p>
+  <p class="note"><a href="https://ischool.illinois.edu/">School of Information Sciences</a>, University of Illinois. August to December 2025.</p>
+  <p>Many data centers are listed under an LLC or a code name. I traced the companies behind them in a team dataset of 600+ sites in 40+ U.S. states, and added power contracts, construction status and tax incentives. When two sources disagreed, I marked the record and we checked it by hand.</p>
+  <p class="note">Paper from this project, by Anita Nikolich: <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7147618">From Mining to Compute: Site Conversion, Speculative Development, and the Assembly of U.S. AI Infrastructure</a></p>
+</section>
+
+<section class="wrap text" id="award">
+  <h2>Award</h2>
+  <h3>PlanIt, 3rd place and Audience Choice Award</h3>
+  <p class="note">Dev Ada Competition, Spring 2025. Team project. <a href="https://github.com/emb0ro/devada-2025">Code on GitHub</a></p>
+  <p>PlanIt is a Chrome extension for PrairieLearn, a homework site used in University of Illinois courses. It collects the assignments of every course into two tables. After the competition I added the switch that turns it on and off.</p>
+  <img src="planit.png" width="1478" height="620" alt="PlanIt with made-up courses: one table of assignments in progress, one of completed assignments, and the switch.">
 </section>
 
 <section class="wrap text" id="about">
   <h2>About</h2>
-  <p>I am most interested in software engineering, AI infrastructure and machine learning. Two of these projects first reported wrong numbers: one left out its failures, and the other had no baseline. I went back and corrected both.</p>
+  <p>The three projects above have one thing in common: a first version that was wrong. The first StyleSound counted colors over the whole photo, so a white wall could beat the shirt. The first gateway answered 200 when every provider had failed. GenDollar reported 62.1% accuracy for women, when always guessing the lower class scores 88.6%.</p>
+  <p>I went back to all three in December 2026. What I fixed, and what is still weak, is on each project page.</p>
 </section>
 </main>
 

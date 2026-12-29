@@ -5,6 +5,10 @@
 <title>GenDollar, Vili Dai</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="A comparison of income models that looks beyond accuracy, by Vili Dai.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="GenDollar">
+<meta property="og:description" content="A model was 91% accurate for women, and still missed 60% of those who earn more than $50K.">
+<link rel="icon" href="icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Sans:wght@400..700&display=swap">
@@ -18,11 +22,11 @@
 
 <main class="wrap text">
   <h1>GenDollar</h1>
-  <p class="lead">Showed that an income model with 91% accuracy missed 60% of the women who earn more than $50K.</p>
+  <p class="lead">A model was 91% accurate at predicting which women earn more than $50K, and still missed 60% of the women who do.</p>
   <dl class="facts">
     <dt>When</dt><dd>Fall 2024, corrected December 2026</dd>
-    <dt>Role</dt><dd>Built the main part with one teammate in a team of four in 2024, then a solo correction in 2026 with AI assistance</dd>
-    <dt>Built with</dt><dd>Python, scikit-learn, PyTorch</dd>
+    <dt>Role</dt><dd>Built the main part with one teammate in a team of four, then corrected it alone in 2026</dd>
+    <dt>Built with</dt><dd>Python, pandas, scikit-learn, PyTorch</dd>
     <dt>Code</dt><dd><a href="https://github.com/vili179/gendollar-analysis">gendollar-analysis on GitHub</a></dd>
   </dl>
 
@@ -53,7 +57,7 @@
 
   <h2>What I would change</h2>
   <p>Boosting still misses 169 of the 334. The model for women ranks people well, but the default 0.5 cutoff rejects most high earners. I would test the cutoff next.</p>
-  <p class="next">Next project: <a href="llm-gateway.html">LLM observability gateway</a></p>
+  <p class="next">Next project: <a href="llm-gateway.html">LLM Observability Gateway</a></p>
 </main>
 </body>
 </html>

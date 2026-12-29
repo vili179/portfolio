@@ -1,4 +1,5 @@
-{
+// Each part runs only on the page that contains it.
+if (document.querySelector('.providers')) {
   // Failover: the first healthy provider in a fixed order answers.
   const providers = [...document.querySelectorAll('.providers button')];
   const says = document.getElementById('says');
@@ -24,7 +25,7 @@
   }
   send();
 }
-{
+if (document.getElementById('dots')) {
   // GenDollar: one dot per high-earning woman in the test set.
   const TOTAL = 334;
   const box = document.getElementById('dots');
@@ -39,7 +40,7 @@
   models.forEach((model) => model.addEventListener('click', () => show(model)));
   show(models[0]);
 }
-{
+if (document.getElementById('copy')) {
   // Mail links do nothing on a computer without a mail program.
   const copy = document.getElementById('copy');
   copy.addEventListener('click', async () => {

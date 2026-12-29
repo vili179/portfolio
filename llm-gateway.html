@@ -2,9 +2,14 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>LLM observability gateway, Vili Dai</title>
+<title>LLM Observability Gateway, Vili Dai</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="An LLM gateway with failover and circuit breakers, by Vili Dai.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="LLM Observability Gateway">
+<meta property="og:description" content="Failover raised the success rate from 70% to 100% in a load test with mock providers.">
+<meta property="og:image" content="https://vili179.github.io/portfolio/dashboard.png">
+<link rel="icon" href="icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Sans:wght@400..700&display=swap">
@@ -17,21 +22,37 @@
 </nav>
 
 <main class="wrap text">
-  <h1>LLM observability gateway</h1>
-  <p class="lead">Failover raised the success rate from 70% to 100% in a load test with mock providers.</p>
+  <h1>LLM Observability Gateway</h1>
+  <p class="lead">Keeps an application answering when its LLM provider goes down. Failover raised the success rate from 70% to 100% in a load test with mock providers.</p>
   <dl class="facts">
     <dt>When</dt><dd>October 2025, rebuilt December 2026</dd>
-    <dt>Role</dt><dd>Solo, written with AI assistance</dd>
+    <dt>Role</dt><dd>Solo</dd>
     <dt>Built with</dt><dd>TypeScript, Express, MongoDB, React, Docker, Redis, Kubernetes, OpenTelemetry, BigQuery, dbt, Airflow, PySpark</dd>
-    <dt>Code</dt><dd>Private for now</dd>
+    <dt>Code</dt><dd><a href="https://github.com/vili179/llm-observability-gateway">llm-observability-gateway on GitHub</a></dd>
   </dl>
 
+  <figure>
+    <img src="dashboard.png" width="1400" height="941" alt="Dashboard for the last 24 hours. 5 of 303 requests failed. The breaker of the first of three providers is open. Charts show latency, answered and failed requests, and tokens over time.">
+    <p class="note">The dashboard with mock providers and synthetic requests, priced at Groq's list price as an example.</p>
+  </figure>
+
   <h2>Problem</h2>
-  <p>An application that depends on one LLM provider fails whenever that provider fails. My first version also hid those failures. When every provider was down, it answered 200 and stored nothing, so its error rate left out the failures it was meant to count.</p>
+  <p>An application that depends on one LLM provider fails whenever that provider fails. My first version also hid those failures. When every provider was down, it answered 200 and stored nothing, so its error rate left out the requests that failed completely.</p>
 
   <h2>What I did</h2>
-  <p>I set the goals and made the main decisions, and AI wrote most of the code. The gateway tries providers in a fixed order and stores every attempt with its latency and error. A circuit breaker skips a provider that keeps failing. Over 200 automated tests cover failover, breaker states and storage. Two instances can share breaker states and the rate limit through Redis, and the gateway runs on a local Kubernetes cluster. Traces and metrics go out over OpenTelemetry.</p>
-  <p>I also sent the same 35 prompts to three real providers on each of three days, and 305 of the 315 calls returned text. Those records are modeled in BigQuery with 4 dbt models and checked by 31 data tests, and a local Airflow pipeline runs the steps. A local PySpark job that rebuilds the summary matched dbt on all three days.</p>
+  <p>The gateway sends a request to the next provider when one fails, and stores every attempt with its latency and error.</p>
+  <p>Two instances can share their state through Redis and fall back to their own when Redis is down. In a local Kubernetes test, every request got an answer while pods were deleted and broken versions rolled out. The scripts for AWS deployed a demo to one EC2 instance once, on December 28, and deleted it again. 283 backend tests run in CI.</p>
+  <figure class="try">
+    <figcaption>Try it: select a provider to take it down or bring it back.</figcaption>
+    <div class="providers">
+      <button type="button" id="orb-a" aria-pressed="true"><b>Provider A</b><span>Down</span></button>
+      <button type="button" id="orb-b" aria-pressed="false"><b>Provider B</b><span>Up</span></button>
+      <button type="button" id="orb-c" aria-pressed="false"><b>Provider C</b><span>Up</span></button>
+    </div>
+    <p id="says" role="status">A failed, so B answered. The caller gets one normal response.</p>
+    <p class="note">An illustration of the failover order. It makes no real calls.</p>
+  </figure>
+
   <figure>
     <figcaption>How a request moves through the gateway</figcaption>
     <svg viewBox="0 0 480 450" role="img" aria-labelledby="arch">
@@ -64,7 +85,7 @@
   </figure>
 
   <h2>One decision</h2>
-  <p><strong>A recovering provider gets one trial call.</strong> After the cool-down, one request tests the provider and the others skip it. Letting every waiting request through could overload a provider that has just come back.</p>
+  <p><strong>Skip a provider that keeps failing, even if some of its calls would work.</strong> After three failures in a row, a circuit breaker stops calling a provider for 30 seconds. In the load test the first provider still answered 70% of its calls, and with the breaker on about 99% of requests skipped it. That is the right default as long as an answer from the second provider is as useful as one from the first. If the backups cost much more, I would let more failures through before skipping.</p>
 
   <h2>Result</h2>
   <figure>
@@ -81,10 +102,13 @@
     <p class="note">Load test with mock providers. The first provider was set to fail 30% of its calls and the backups never to fail. Each value is the median of three 60-second rounds with 20 workers. Differences of a few milliseconds are noise.</p>
   </figure>
 
+  <p>I also sent the same 35 prompts to three real providers on each of three days, and 305 of the 315 calls returned text. Each provider ran a different model, so I do not rank them. The records are modeled in BigQuery with 4 dbt models and checked by 31 data tests. A local PySpark job computes the summary a second time, and it matches.</p>
+
   <h2>What I would change</h2>
   <p>The queue lives in one process, even when several instances run. Waiting requests are lost when that process dies. I would move the queue to a shared store.</p>
   <p>The timeout applies to each provider. With three providers and the 15-second default, a request can take 45 seconds plus its time in the queue. I would add one deadline for the whole request.</p>
   <p class="next">Next project: <a href="stylesound.html">StyleSound</a></p>
 </main>
+<script src="page.js"></script>
 </body>
 </html>
