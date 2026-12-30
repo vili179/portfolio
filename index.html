@@ -2,12 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Vili Dai, software, data and machine learning projects</title>
+<title>Vili Dai, software engineer building AI and data systems</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Vili Dai builds software and AI tools and is looking for a Summer 2027 internship in software, data or machine learning.">
+<meta name="description" content="Vili Dai is a software engineer building AI and data systems and is looking for a Summer 2027 internship.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Jiarui (Vili) Dai">
-<meta property="og:description" content="I build software and AI tools. Looking for a Summer 2027 internship in software, data or machine learning.">
+<meta property="og:description" content="Software engineer building AI and data systems. Looking for a Summer 2027 internship.">
 <meta property="og:image" content="https://vili179.github.io/portfolio/stylesound.jpg">
 <link rel="icon" href="icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -27,7 +27,7 @@
 <header class="wrap" id="top">
   <div>
   <h1>Jiarui (Vili) Dai</h1>
-  <p class="lead">I build software and AI tools. Looking for a Summer 2027 internship in software, data or machine learning.</p>
+  <p class="lead">Software engineer building AI and data systems. Looking for a Summer 2027 internship.</p>
   <p>Last summer I built semantic search for the Mantis platform in the <a href="https://compbio.mit.edu/">Kellis Lab at MIT CSAIL</a>.</p>
   <p class="buttons">
     <a class="button main" href="Jiarui_Vili_Dai_Resume.pdf">Resume</a>
@@ -52,7 +52,7 @@
     <a class="frame shot" href="llm-gateway.html"><img src="dashboard-card.png" width="1120" height="840" alt="Dashboard with mock providers: 5 of 303 requests failed, and the circuit breaker of the first of three providers is open."></a>
     <div>
       <h3><a href="llm-gateway.html">LLM Observability Gateway</a></h3>
-      <p>I built a gateway that switches to the next LLM provider when one fails. That raised the success rate from 70% to 100% in a load test with mock providers, where the first fails 30% of calls and the backups never fail.</p>
+      <p>I built a gateway that switches to the next LLM provider when one fails. That raised the success rate from 70% to 100% in a load test with mock providers, where the first fails 30% of calls and the backups never fail. Failover added 60 ms to p95 latency, and a circuit breaker cut that to about 1 ms.</p>
       <dl class="facts">
         <dt>Role</dt><dd>Solo</dd>
         <dt>Built with</dt><dd>TypeScript, Express, MongoDB, Redis, BigQuery, dbt, Tableau</dd>
@@ -78,16 +78,16 @@
     <figure class="frame">
       <figcaption>Choose a model to see how many of the 334 high-earning women it finds.</figcaption>
       <div class="pick" id="pick" role="group" aria-label="Model">
-        <button type="button" id="m-lr" data-hits="135" aria-pressed="true"><span>Logistic regression</span><b>40.4%</b></button>
-        <button type="button" id="m-cut" data-hits="156" aria-pressed="false"><span>Same model, lower cutoff</span><b>46.7%</b></button>
-        <button type="button" id="m-gb" data-hits="165" aria-pressed="false"><span>Gradient boosting</span><b>49.4%</b></button>
+        <button type="button" id="m-lr" data-hits="135" aria-pressed="true"><span>Logistic regression</span> <b>40.4%</b></button>
+        <button type="button" id="m-cut" data-hits="156" aria-pressed="false"><span>Same model, lower cutoff</span> <b>46.7%</b></button>
+        <button type="button" id="m-gb" data-hits="165" aria-pressed="false"><span>Gradient boosting</span> <b>49.4%</b></button>
       </div>
       <div class="dots" id="dots" aria-hidden="true"></div>
       <p id="found" role="status">135 found, 199 missed.</p>
     </figure>
     <div>
       <h3><a href="gendollar.html">GenDollar</a></h3>
-      <p>I corrected our income model. It is 91% accurate for women and still misses 60% of those who earn more than $50K. Gradient boosting finds more of them, mostly because it predicts the higher income more often.</p>
+      <p>I found that our income model, at 91% accuracy for women, caught only 40% of those who earn more than $50K. Gradient boosting raised that to 49%, mostly because it predicts the higher income more often.</p>
       <dl class="facts">
         <dt>Role</dt><dd>Built the main part with one teammate in a team of four, then corrected it alone in 2026</dd>
         <dt>Built with</dt><dd>Python, scikit-learn, PyTorch</dd>
@@ -113,6 +113,7 @@
         <li>Unblocked the search index. The embeddings had 4,096 dimensions and a pgvector index allows 2,000, so I cut them to 1,024, renormalized them and confirmed with <code>EXPLAIN ANALYZE</code> that queries use the index.</li>
         <li>Stopped requests from holding a Next.js proxy open for up to 2 hours. Responses now stream, and the limit is 5 minutes.</li>
       </ul>
+      <p class="note">Built with Django REST Framework, Celery, PostgreSQL (pgvector), React and Next.js</p>
       <figure class="flow">
         <figcaption>How the search works</figcaption>
         <p>When a log is saved</p>
@@ -156,6 +157,16 @@
   </article>
 </section>
 
+<section class="wrap row" id="skills">
+  <h2>Skills</h2>
+  <dl class="facts">
+    <dt>Languages</dt><dd>Python, TypeScript, JavaScript, SQL, Java, R</dd>
+    <dt>Backend</dt><dd>Django REST Framework, FastAPI, Node.js/Express, Celery, PostgreSQL (pgvector), MongoDB, Redis</dd>
+    <dt>AI and data</dt><dd>Semantic search, LLM APIs, PyTorch, scikit-learn, BigQuery, dbt, Airflow, PySpark, Tableau</dd>
+    <dt>Tools</dt><dd>React, Next.js, Docker, GitHub Actions, Kubernetes (local), OpenTelemetry, AWS&nbsp;(EC2)</dd>
+  </dl>
+</section>
+
 <section class="wrap" id="award">
   <h2>Award</h2>
   <article class="row">
@@ -175,9 +186,9 @@
 <section class="wrap row" id="about">
   <h2>About</h2>
   <div>
-    <p>I'm earning a dual degree at the University of Illinois Urbana-Champaign, a B.S. in Information Sciences + Data Science and a B.S. in Statistics. I build software and AI tools.</p>
+    <p>I'm earning a dual degree at the University of Illinois Urbana-Champaign, a B.S. in Information Sciences + Data Science and a B.S. in Statistics.</p>
     <p>Two of my projects came out of campus competitions. I co-built PlanIt, which pulls homework from every PrairieLearn course into one place. StyleSound picks songs for outfit photos. I led its team at a hackathon, then rewrote the whole app by myself and fine-tuned the model that finds the clothes.</p>
-    <p>I'm looking for a Summer 2027 internship in software, data or machine learning.</p>
+    <p>I build AI and data systems, and I'm looking for a Summer 2027 internship.</p>
   </div>
 </section>
 </main>
