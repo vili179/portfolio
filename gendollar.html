@@ -26,13 +26,13 @@
   <p class="lead">Our income model, at 91% accuracy for women, caught only 40% of those who earn more than $50K. Gradient boosting raised that to 49%, mostly because it predicts the higher income more often.</p>
   <dl class="facts">
     <dt>When</dt><dd>Fall 2024, corrected December 2026</dd>
-    <dt>Role</dt><dd>Built the main part with one teammate in a team of four, then corrected it alone in 2026</dd>
+    <dt>Role</dt><dd>Prepared the data and built the separate models for women and men in a team of four, then corrected and extended it alone in 2026</dd>
     <dt>Built with</dt><dd>Python, pandas, scikit-learn, PyTorch</dd>
     <dt>Code</dt><dd><a href="https://github.com/vili179/gendollar-analysis">gendollar-analysis on GitHub</a></dd>
   </dl>
 
   <h2>Problem</h2>
-  <p>Four of us worked on the original for the Fall 2024 Data Dive, on 45,222 records from the 1994 Adult Census dataset. One teammate and I started it and built the main part together. The other two made changes and additions, charts, the slides and the speech. The project predicted who earns more than $50K and reported 62.1% accuracy for women. That is worse than always guessing the lower class, and we had not compared the two.</p>
+  <p>Four of us worked on the original for the Fall 2024 Data Dive, on 45,222 records from the 1994 Adult Census dataset. I prepared the data and built the separate models for women and men. My teammates did the rest, including the charts, the slides and the speech. The project predicted who earns more than $50K and reported 62.1% accuracy for women. That is worse than always guessing the lower class, and we had not compared the two.</p>
 
   <h2>What I did</h2>
   <p>In December 2026 I corrected the analysis. The source data wrote each label in two ways, so the model had learned four classes instead of two. The notebook now stops if it finds more than two labels, and every accuracy score sits next to a baseline.</p>
